@@ -1,9 +1,9 @@
 :root{--brown:#8a5a44;--cream:#fbf7ee;--ink:#4a3a35;--purple:#4a2f7a}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;font-family:'Space Mono',monospace;color:var(--ink)}
+html,body{height:100%;overflow:hidden;font-family:'Space Mono',monospace;color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%} /* BAGO: walang blue flash pag tinap sa phone */
 .hidden{display:none!important}
 .px{image-rendering:pixelated}
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation} /* BAGO: walang double-tap zoom sa buttons */
 @keyframes fade{from{opacity:0}}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
@@ -18,27 +18,28 @@ button{font-family:inherit;cursor:pointer}
 .t2{color:#ec7fc7;transform:rotate(2deg);margin:-4px 0 0 60px}.t2.in{transform:rotate(2deg) scale(1)}
 .t3{color:#7d9a3a;transform:rotate(-1.5deg);margin:-2px 0 0 -20px}.t3.in{transform:rotate(-1.5deg) scale(1)}
 
-#icons{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,56px);animation:fade .8s}
-.icon{background:none;border:0;transition:transform .15s;display:flex;flex-direction:column;align-items:center;gap:8px} /* BAGO: naka-column para nasa ilalim ang label */
+#icons{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:clamp(14px,5vw,56px);padding:16px;animation:fade .8s} /* BAGO: flex-wrap para bumaba kung kulang ang lapad */
+.icon{background:none;border:0;transition:transform .15s;display:flex;flex-direction:column;align-items:center;gap:8px} /* naka-column para nasa ilalim ang label */
 .icon img{width:clamp(56px,13vw,96px);filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
-.icon:hover{transform:translateY(-6px) rotate(-4deg)}
+.icon:active{transform:translateY(-4px) rotate(-4deg)} /* BAGO: galaw din pag tinap sa phone */
+@media(hover:hover){.icon:hover{transform:translateY(-6px) rotate(-4deg)}} /* BAGO: hover lang sa may mouse */
 .icon.done{opacity:.75}
-/* BAGO: label sa ilalim ng icon */
+/* label sa ilalim ng icon */
 .ilabel{font:700 clamp(10px,1.6vw,13px)/1 'Space Mono',monospace;color:var(--purple);background:rgba(255,255,255,.82);padding:4px 10px;border-radius:8px;box-shadow:0 3px 8px rgba(74,47,122,.2);white-space:nowrap;letter-spacing:.5px}
 
 /* ===== WINDOWS ===== */
 .win{position:absolute;left:50%;top:50%;width:min(720px,94vw);height:min(400px,72vh);transform:translate(-50%,-50%);padding:14px;border:0;border-radius:14px;box-shadow:0 10px 40px rgba(60,90,140,.35);animation:pop .4s cubic-bezier(.2,1.3,.4,1);
   background:#e9dcfb url(images/purplebg.png.jpg) center/cover no-repeat}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.9)}}
-.wbar{position:absolute;right:20px;top:6px;display:flex;gap:2px;z-index:3}
+.wbar{position:absolute;right:20px;top:6px;display:flex;gap:2px;z-index:6}
 .wbar i{font:normal 11px/13px monospace;width:16px;height:14px;text-align:center;color:#6b5a54;background:#efe7dc;border:1px solid #8c7d75;cursor:default}
 .wbar .close{cursor:pointer}
-.wbody{position:relative;width:100%;height:100%;margin-top:6px;overflow:hidden;background:transparent;border:1px solid rgba(255,255,255,.6)}
+.wbody{position:relative;width:100%;height:calc(100% - 6px);margin-top:6px;overflow:hidden;background:transparent;border:1px solid rgba(255,255,255,.6)} /* BAGO: minus 6px para hindi lumampas sa window */
 
 /* ===== MUSIC ===== */
 .music{display:flex;align-items:center;justify-content:space-around;padding:0 4%}
-.player{width:52%;background:#5b3f9a;color:#fff;border-radius:6px;padding:12px;font-family:'Poppins',sans-serif}
-.p-top{display:flex;align-items:center;gap:10px}
+.player{width:52%;max-height:94%;display:flex;flex-direction:column;background:#5b3f9a;color:#fff;border-radius:6px;padding:12px;font-family:'Poppins',sans-serif} /* BAGO: max-height + column para mag-scroll ang tracks kung maikli ang screen */
+.p-top{display:flex;align-items:center;gap:10px;flex:none}
 .covers{display:grid;grid-template-columns:1fr 1fr;width:62px;height:62px;flex:none}
 .covers b{color:#000;font-size:22px;display:grid;place-items:center}
 .covers b:nth-child(1){background:#8e6fd8}
@@ -46,11 +47,12 @@ button{font-family:inherit;cursor:pointer}
 .covers b:nth-child(3){background:#a98be8}
 .covers b:nth-child(4){background:#d9c4f7}
 .p-info{flex:1;min-width:0}
-.p-info h4{font-size:14px}
-.p-info small{font-size:10px;opacity:.8}
-#playBtn{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:13px}
-#tracks{list-style:none;margin-top:10px;font-size:11px}
-#tracks li{display:flex;justify-content:space-between;padding:6px 8px;cursor:pointer;border-radius:3px}
+.p-info h4{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-info small{font-size:10px;opacity:.8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playBtn{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#111;font-size:13px;flex:none}
+#tracks{list-style:none;margin-top:10px;font-size:11px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+#tracks li{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;cursor:pointer;border-radius:3px}
+#tracks li span:last-child{opacity:.8;text-align:right}
 #tracks li.on,#tracks li:hover{background:rgba(0,0,0,.28)}
 #tracks li.bad{opacity:.45;text-decoration:line-through}
 /* vinyl + tonearm */
@@ -82,9 +84,9 @@ button{font-family:inherit;cursor:pointer}
 .cheers{position:absolute;left:5%;bottom:6%;font-size:8px;line-height:1.6;color:#5b4a7a}
 /* pagkatapos lumabas lahat, mabilis na ang hover zoom (walang delay) */
 .photos.settled .snap{transition:transform .25s ease,box-shadow .25s ease;transition-delay:0s}
-.photos.settled .snap:hover{transform:scale(1.06) rotate(var(--r,0deg));box-shadow:0 8px 20px rgba(74,47,122,.3);z-index:2}
+@media(hover:hover){.photos.settled .snap:hover{transform:scale(1.06) rotate(var(--r,0deg));box-shadow:0 8px 20px rgba(74,47,122,.3);z-index:2}}
 /* lightbox (gamit ng photos at about) */
-.lightbox{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(233,220,251,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(233,220,251,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
 .lightbox.show{opacity:1;pointer-events:auto;cursor:zoom-out}
 .lightbox img{max-width:82%;max-height:86%;background:#fff;padding:6px;box-shadow:0 10px 30px rgba(74,47,122,.35);transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.3,.4,1);cursor:default}
 .lightbox.show img{transform:scale(1)}
@@ -92,10 +94,10 @@ button{font-family:inherit;cursor:pointer}
 
 /* ===== LETTER ===== */
 .letter{display:flex;justify-content:center;padding:4% 0}
-#letterText{position:relative;z-index:2;width:56%;height:100%;overflow-y:auto;padding:0 10px;text-align:center;font:12px/1.9 'Space Mono',monospace;white-space:pre-wrap;color:#5b4a45;scrollbar-width:none}
+#letterText{position:relative;z-index:2;width:56%;height:100%;overflow-y:auto;padding:0 10px;text-align:center;font:12px/1.9 'Space Mono',monospace;white-space:pre-wrap;word-break:break-word;color:#5b4a45;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #letterText::-webkit-scrollbar{display:none}
 
-.bouquet{position:absolute;z-index:1;width:clamp(130px,28vw,230px);animation:float 3s ease-in-out infinite}
+.bouquet{position:absolute;z-index:1;width:clamp(130px,28vw,230px);animation:float 3s ease-in-out infinite;pointer-events:none}
 @keyframes float{50%{transform:translateY(-6px)}}
 .bouquet.bl,.bouquet.br{bottom:-5%}
 .bouquet.tl,.bouquet.tr{top:-5%;width:clamp(100px,20vw,170px);rotate:180deg}
@@ -103,30 +105,23 @@ button{font-family:inherit;cursor:pointer}
 .bouquet.br,.bouquet.tr{right:-2%}
 
 /* ===== ABOUT ===== */
-/* BAGO: maliit na title na "Pieces of Me" sa taas, kapareho ng style ng "Seasons" */
+/* maliit na title na "Pieces of Me" sa taas, kapareho ng style ng "Seasons" */
 .pieces{position:absolute;left:5%;top:7%;z-index:2;font:600 clamp(18px,3vw,26px)/1 'Cormorant Garamond',serif;color:var(--purple);opacity:0;transform:translateY(-6px);transition:opacity .7s,transform .7s}
 .pieces::after{content:'';display:block;width:45%;height:1.5px;margin-top:6px;background:rgba(74,47,122,.4)}
 .about.go .pieces{opacity:1;transform:none}
 .avatar{position:absolute;left:50%;top:50%;width:min(170px,34%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#cfe6f5;border:3px solid #fff;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
-.avatar:hover{transform:translate(-50%,-50%) scale(1.05);box-shadow:0 8px 22px rgba(74,47,122,.3)}
+@media(hover:hover){.avatar:hover{transform:translate(-50%,-50%) scale(1.05);box-shadow:0 8px 22px rgba(74,47,122,.3)}}
 .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .hat{position:absolute;left:55%;top:8%;width:58px}
 .cakeS{position:absolute;left:30%;bottom:10%;width:70px}
-.w{position:absolute;font-size:10px;color:var(--purple);opacity:0;transition:opacity .7s}
+.w{position:absolute;font-size:10px;color:var(--purple);opacity:0;transition:opacity .7s;white-space:nowrap}
 .about.go .w{opacity:1}
 .w1{left:23%;top:26%}.w2{left:17%;top:38%}.w3{left:9%;top:51%}.w4{left:15%;top:64%}
 .w5{right:20%;top:24%}.w6{right:14%;top:37%}.w7{right:7%;top:52%}.w8{right:16%;top:65%}.w9{right:22%;top:77%}
-/* BAGO: friendly, soft-hearted, patient, thoughtful, resilient */
+/* friendly, soft-hearted, patient, thoughtful, resilient */
 .w10{left:5%;top:29%}.w11{left:7%;top:78%}.w12{right:8%;top:12%}.w13{left:34%;top:15%}.w14{right:6%;top:87%}
 .st{position:absolute;width:16px}
 .a1{left:16%;top:22%}.a2{left:21%;top:34%}.a3{right:30%;top:62%}.a4{right:28%;top:86%}.a5{right:26%;top:20%}.a6{left:48%;bottom:6%}
-
-@media(max-width:560px){
-  .player{width:56%}
-  .deck{width:30%}
-  #letterText{font-size:10px;width:64%}
-  .bouquet{width:90px}
-}
 
 /* ===== GATE (calendar -> code -> wrong) ===== */
 #gate{position:fixed;inset:0;z-index:100;background:linear-gradient(#f3ecff,#d9ccf7);transition:opacity .7s}
@@ -141,20 +136,16 @@ button{font-family:inherit;cursor:pointer}
 .dots.shake{animation:shake .35s}
 .pad{display:grid;grid-template-columns:repeat(3,64px);gap:14px 20px;justify-content:center}
 .pad button{width:64px;height:64px;border-radius:50%;border:1.5px solid #222;background:transparent;font:500 22px 'Poppins',sans-serif;color:#111;transition:background .12s}
-.pad button:active,.pad button:hover{background:rgba(0,0,0,.08)}
+.pad button:active{background:rgba(0,0,0,.08)}
+@media(hover:hover){.pad button:hover{background:rgba(0,0,0,.08)}}
 .pad .back{border:0;font-size:30px;grid-column:1}
 .pad button:last-child{grid-column:2}
 .foot{margin-top:26px;font-size:14px;opacity:.8}
 .capy{width:min(230px,56vw);margin:26px 0 8px}
 #tryAgain{background:none;border:0;border-bottom:1.5px solid #111;font-size:18px;padding:0 2px;color:#222}
-@media(max-height:620px){
-  .pad{grid-template-columns:repeat(3,52px);gap:8px 16px}
-  .pad button{width:52px;height:52px;font-size:18px}
-  .dots{margin:12px 0}
-}
 
 /* calendar */
-#mail{background:#e9dcfb url(images/purplebg.png.jpg) center/cover no-repeat}
+#mail{background:#e9dcfb url(images/purplebg.png.jpg) center/cover no-repeat;overflow:hidden}
 .cal{position:relative;width:min(340px,86vw);z-index:2}
 .cal-title{position:relative;z-index:2;margin-bottom:-26px;font:400 clamp(34px,9vw,50px)/1 'Pacifico',cursive;color:#fff;-webkit-text-stroke:6px #111;paint-order:stroke fill;transform:rotate(-3deg)}
 /* mas malakas na shadow (malapad na malambot + maliit na malapit sa gilid) */
@@ -172,4 +163,147 @@ button{font-family:inherit;cursor:pointer}
 .s-b{width:86px;height:86px;left:calc(50% + 105px);top:calc(50% + 120px);transform:rotate(14deg)}
 .s-c{width:26px;height:26px;left:calc(50% + 150px);top:calc(50% - 140px)}
 .s-d{width:22px;height:22px;left:calc(50% - 190px);top:calc(50% + 100px)}
-@media(max-width:520px){.s-a{left:-10px}.s-b{left:auto;right:-14px}.s-c,.s-d{display:none}}
+
+/* =====================================================
+   BAGO: RESPONSIVE PARA SA LAHAT NG DEVICE
+   ===================================================== */
+
+/* mas eksaktong taas ng screen sa phone (hindi natatakpan ng address bar) */
+@supports(height:100dvh){
+  html,body{height:100dvh}
+  .win{height:min(400px,72dvh)}
+}
+
+/* touchscreen: mas malaking x button para madaling pindutin */
+@media(pointer:coarse){
+  .wbar{right:12px;top:4px}
+  .wbar i{width:26px;height:24px;font-size:14px;line-height:22px}
+  .lb-close{width:30px;height:28px;font-size:14px;line-height:26px}
+  #tracks li{padding:9px 8px}
+}
+
+/* TABLET */
+@media(max-width:900px){
+  .win{width:min(720px,94vw)}
+}
+
+/* PHONE (portrait): ibang layout ang mga window */
+@media(max-width:600px){
+  .win{width:94vw;height:min(600px,84vh);padding:10px}
+  @supports(height:100dvh){.win{height:min(600px,84dvh)}}
+
+  /* title tiles */
+  .t2{margin-left:36px}
+
+  /* icons: 2 x 2 */
+  #icons{gap:26px 34px;max-width:320px;margin:auto}
+  .icon img{width:84px}
+  .ilabel{font-size:12px}
+
+  /* music: vinyl sa taas, player sa baba */
+  .music{flex-direction:column;justify-content:center;gap:18px;padding:16px 12px}
+  .deck{width:42%;max-width:170px;order:-1}
+  .player{width:100%;max-height:58%}
+  .p-info h4{font-size:15px}
+  #tracks{font-size:12px}
+  #ytWrap.show{right:50%;transform:translateX(50%);bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+
+  /* photos: naka-grid na pwedeng i-scroll */
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;padding:16px 14px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .seasons{position:static;grid-column:1/-1;text-align:center;font-size:30px;margin-bottom:4px}
+  .seasons small{margin:0}
+  .photos .snap{position:relative;left:auto;top:auto;width:100%;height:150px}
+  .photos .s1{grid-row:span 2;height:312px}
+  .photos .s7{grid-column:1/-1;height:180px}
+  .cheers{position:static;grid-column:1/-1;text-align:center;font-size:11px;margin-top:6px}
+  .lightbox{position:fixed}            /* sakop pa rin ang buong window kahit naka-scroll */
+  .lightbox img{max-width:92%;max-height:80%}
+
+  /* letter */
+  .letter{padding:10% 0}
+  #letterText{width:80%;font-size:11px;line-height:1.85}
+  .bouquet,.bouquet.tl,.bouquet.tr{width:92px}
+  .bouquet.bl,.bouquet.br{bottom:-3%}
+  .bouquet.tl,.bouquet.tr{top:-3%;width:74px}
+
+  /* about: picture sa gitna, words sa paligid */
+  .pieces{left:50%;top:5%;transform:translate(-50%,-6px);text-align:center;font-size:22px}
+  .pieces::after{margin:6px auto 0}
+  .about.go .pieces{transform:translateX(-50%)}
+  .avatar{width:118px}
+  .hat{width:44px;left:calc(50% + 14px);top:calc(50% - 98px)}
+  .cakeS{width:54px;left:calc(50% - 100px);bottom:auto;top:calc(50% + 40px)}
+  .w{font-size:10px}
+  .w1{left:6%;top:24%}.w2{left:4%;top:33%}.w3{left:3%;top:42%}.w4{left:6%;top:58%}
+  .w5{right:6%;top:24%}.w6{right:4%;top:33%}.w7{right:3%;top:42%}.w8{right:6%;top:58%}.w9{right:6%;top:67%}
+  .w10{left:30%;top:16%}.w11{left:4%;top:67%}
+  .w13{left:12%;top:80%}.w14{right:12%;top:80%}
+  .a1{left:8%;top:19%}.a2{left:30%;top:28%}.a3{right:28%;top:72%}.a4{right:46%;top:88%}.a5{right:10%;top:19%}.a6{left:20%;bottom:6%}
+  .w12{top:16%;right:auto;left:56%}
+
+  /* calendar stars */
+  .s-a{left:-10px}.s-b{left:auto;right:-14px}.s-c,.s-d{display:none}
+}
+
+/* maliliit na phone (hal. iPhone SE, 360px pababa) */
+@media(max-width:380px){
+  .tile{padding:6px 16px}
+  .icon img{width:70px}
+  #icons{gap:20px 26px}
+  .photos .snap{height:130px}
+  .photos .s1{height:272px}
+  #letterText{width:84%;font-size:10px}
+  .w{font-size:9px}
+  .avatar{width:104px}
+  .hat{top:calc(50% - 90px)}
+  .pad{grid-template-columns:repeat(3,58px);gap:12px 18px}
+  .pad button{width:58px;height:58px;font-size:20px}
+  .cal-card{padding:36px 14px 18px}
+  .cal-dow,.cal-grid{font-size:19px}
+}
+
+/* PHONE NA NAKA-LANDSCAPE (maikli ang taas) */
+@media(max-height:500px) and (orientation:landscape){
+  .win{width:min(760px,92vw);height:88vh;padding:8px}
+  @supports(height:100dvh){.win{height:88dvh}}
+  .icon img{width:64px}
+  .tile{font-size:clamp(28px,6vw,48px)}
+  .player{max-height:92%;padding:8px}
+  .covers{width:44px;height:44px}
+  .covers b{font-size:16px}
+  #tracks{margin-top:6px}
+  #tracks li{padding:5px 8px}
+  .deck{width:min(150px,26%)}
+  .letter{padding:2% 0}
+  #letterText{font-size:10px;line-height:1.7;width:60%}
+  .bouquet,.bouquet.tl,.bouquet.tr{width:80px}
+  .avatar{width:min(120px,30%)}
+  .hat{width:40px;left:calc(50% + 10px);top:calc(50% - 88px)}
+  .cakeS{width:48px}
+  .w{font-size:9px}
+  .seasons{top:6%}
+}
+
+/* gate sa maiikling screen */
+@media(max-height:620px){
+  .pad{grid-template-columns:repeat(3,52px);gap:8px 16px}
+  .pad button{width:52px;height:52px;font-size:18px}
+  .dots{margin:12px 0}
+  .foot{margin-top:14px}
+  .capy{width:min(170px,40vw);margin:14px 0 6px}
+}
+@media(max-height:460px){
+  .big{font-size:24px}
+  .pad{grid-template-columns:repeat(3,44px);gap:6px 14px}
+  .pad button{width:44px;height:44px;font-size:16px}
+  .pad .back{font-size:22px}
+  .dots{margin:8px 0}
+  .dots i{width:14px;height:14px}
+  .foot{display:none}
+  .cal{transform:scale(.8)}
+}
+
+/* para sa may "reduce motion" setting sa phone */
+@media(prefers-reduced-motion:reduce){
+  .vinyl.spin,.bouquet,.cal-grid .go::after{animation:none}
+}
