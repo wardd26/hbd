@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Poppins:wght@600;700&family=Cormorant+Garamond:wght@500;600&family=Pacifico&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hbd.css">
+</head>
+<body>
+
+<!-- GATE: calendar -> code lock -> (mali) capybara -->
+<section id="gate">
+  <div id="mail" class="screen">
+    <i class="cstar s-a"></i><i class="cstar s-b"></i><i class="cstar s-c"></i><i class="cstar s-d"></i>
+    <div class="cal">
+      <h1 class="cal-title">December</h1>
+      <div class="cal-card">
+        <div class="cal-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lock" class="screen hidden">
+    <h2 class="big">Oppss...</h2>
+    <p class="hand">enter the code to continue</p>
+    <div class="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad">
+      <button>1</button><button>2</button><button>3</button>
+      <button>4</button><button>5</button><button>6</button>
+      <button>7</button><button>8</button><button>9</button>
+      <button class="back" id="padBack" aria-label="burahin">&#8630;</button><button>0</button>
+    </div>
+    <p class="hand foot">a special surprise is waiting behind this lock</p>
+  </div>
+
+  <div id="wrong" class="screen hidden">
+    <h2 class="big" id="wrongText"></h2>
+    <svg class="capy" viewBox="0 0 220 190" aria-hidden="true">
+      <ellipse cx="110" cy="130" rx="62" ry="46" fill="#c58a4b" stroke="#3a2a22" stroke-width="3"/>
+      <ellipse cx="110" cy="85" rx="48" ry="38" fill="#cf9558" stroke="#3a2a22" stroke-width="3"/>
+      <ellipse cx="72" cy="55" rx="9" ry="8" fill="#b57b3e" stroke="#3a2a22" stroke-width="3"/>
+      <ellipse cx="148" cy="55" rx="9" ry="8" fill="#b57b3e" stroke="#3a2a22" stroke-width="3"/>
+      <path d="M86 78q6-6 12 0M122 78q6-6 12 0" fill="none" stroke="#3a2a22" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="110" cy="96" rx="14" ry="9" fill="#e8b27a" stroke="#3a2a22" stroke-width="3"/>
+      <ellipse cx="110" cy="92" rx="5" ry="3" fill="#3a2a22"/>
+      <path d="M96 118q14 10 28 0" fill="none" stroke="#3a2a22" stroke-width="3" stroke-linecap="round"/>
+      <path d="M80 140q-4 14 8 16M140 140q4 14-8 16" fill="none" stroke="#3a2a22" stroke-width="3" stroke-linecap="round"/>
+      <g font-family="Poppins,sans-serif" font-weight="700" font-size="30" fill="#111">
+        <text x="150" y="30" transform="rotate(12 150 30)">?</text><text x="22" y="85" transform="rotate(-15 22 85)">?</text><text x="170" y="120" transform="rotate(10 170 120)">?</text>
+      </g>
+    </svg>
+    <button id="tryAgain" class="hand">try again</button>
+  </div>
+</section>
+
+<!-- SCENE -->
+<main id="scene" class="hidden">
+  <div id="title">
+    <span class="tile t1">happy</span>
+    <span class="tile t2">birthday,</span>
+    <span class="tile t3" id="nameTile">seb!</span>
+  </div>
+
+  <!-- BAGO: may label na sa ilalim ng bawat icon -->
+  <div id="icons" class="hidden">
+    <button class="icon" data-win="w-music"><img class="px" src="images/vinyl.png" alt=""><span class="ilabel">music</span></button>
+    <button class="icon" data-win="w-photos"><img class="px" src="images/camera.png" alt=""><span class="ilabel">camera</span></button>
+    <button class="icon" data-win="w-letter"><img class="px" src="images/envelope.png" alt=""><span class="ilabel">message</span></button>
+    <button class="icon" data-win="w-about"><img class="px" src="images/block.jpg" alt=""><span class="ilabel">about me</span></button>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="win hidden" id="w-music">
+    <div class="wbar"><i>_</i><i class="close">x</i></div>
+    <div class="wbody music">
+      <div class="player">
+        <div class="p-top">
+          <div class="covers"><b>X</b><b></b><b></b><b></b></div>
+          <div class="p-info"><h4 id="tTitle">You're Beautiful</h4><small id="tArtist">James Blunt</small></div>
+          <button id="playBtn" aria-label="play">&#9654;</button>
+        </div>
+        <ul id="tracks"></ul>
+      </div>
+      <!-- vinyl + tonearm -->
+      <div class="deck" id="deck">
+        <img class="px vinyl" id="vinyl" src="images/vinyl.png" alt="vinyl">
+        <svg class="tonearm" viewBox="0 0 16 48" shape-rendering="crispEdges" aria-hidden="true">
+          <!-- base / pivot -->
+          <rect x="3" y="0" width="10" height="8" fill="#3a2a55"/>
+          <rect x="4" y="1" width="8" height="6" fill="#efe7fb"/>
+          <rect x="6" y="3" width="4" height="2" fill="#8e6fd8"/>
+          <!-- arm -->
+          <rect x="6" y="8" width="4" height="30" fill="#3a2a55"/>
+          <rect x="7" y="8" width="2" height="30" fill="#d9d2e6"/>
+          <!-- liko papunta sa head -->
+          <rect x="5" y="38" width="4" height="3" fill="#3a2a55"/>
+          <rect x="6" y="38" width="2" height="3" fill="#d9d2e6"/>
+          <!-- head / needle -->
+          <rect x="2" y="41" width="8" height="6" fill="#3a2a55"/>
+          <rect x="3" y="42" width="6" height="4" fill="#c9a7f0"/>
+          <rect x="4" y="47" width="2" height="1" fill="#3a2a55"/>
+        </svg>
+      </div>
+      <audio id="audio" preload="auto"></audio>
+      <div id="ytWrap"><div id="yt"></div></div>
+    </div>
+  </div>
+
+  <!-- PHOTOS -->
+  <div class="win hidden" id="w-photos">
+    <div class="wbar"><i>_</i><i class="close">x</i></div>
+    <div class="wbody photos">
+      <h2 class="seasons"><small>your</small>Seasons</h2>
+      <img class="snap s1" src="images/picture1.jpg" alt="">
+      <img class="snap s2" src="images/picture2.jpg" alt="">
+      <img class="snap s3" src="images/picture3.jpg" alt="">
+      <img class="snap s4" src="images/picture4.jpg" alt="">
+      <img class="snap s5" src="images/picture5.jpg" alt="">
+      <img class="snap s6" src="images/picture6.jpg" alt="">
+      <img class="snap s7" src="images/picture7.jpg" alt="" onerror="this.remove()">
+      <p class="cheers">cheers to every<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;version of you</p>
+      <!-- lightbox -->
+      <div class="lightbox">
+        <img alt="">
+        <button class="lb-close" aria-label="isara">x</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="win hidden" id="w-letter">
+    <div class="wbar"><i>_</i><i class="close">x</i></div>
+    <div class="wbody letter">
+      <pre id="letterText"></pre>
+      <img class="bouquet bl" src="images/bouquet.png" alt="">
+      <img class="bouquet br" src="images/bouquet.png" alt="">
+      <img class="bouquet tl" src="images/bouquet.png" alt="">
+      <img class="bouquet tr" src="images/bouquet.png" alt="">
+    </div>
+  </div>
+
+   <!-- ABOUT / ? BLOCK -->
+  <div class="win hidden" id="w-about">
+    <div class="wbar"><i>_</i><i class="close">x</i></div>
+    <div class="wbody about">
+      <h2 class="pieces">Pieces of Me</h2> <!-- BAGO: maliit na title sa taas -->
+      <div class="avatar"><img src="images/picture4.jpg" alt=""></div>
+      <img class="px hat" src="images/hat.png" alt="">
+      <img class="px cakeS" src="images/cake.png" alt="">
+      <span class="w w1">pretty</span><span class="w w2">independent</span><span class="w w3">hardworking</span><span class="w w4">humble</span>
+      <span class="w w5">caring</span><span class="w w6">adorable</span><span class="w w7">supportive</span><span class="w w8">kind</span><span class="w w9">creative</span>
+      <!-- BAGO: dagdag na words -->
+      <span class="w w10">friendly</span><span class="w w11">soft-hearted</span><span class="w w12">patient</span>
+      <span class="w w13">thoughtful</span><span class="w w14">resilient</span>
+      <img class="px st a1" src="images/star_a.png" alt=""><img class="px st a2" src="images/star_b.png" alt="">
+      <img class="px st a3" src="images/star_c.png" alt=""><img class="px st a4" src="images/star_d.png" alt="">
+      <img class="px st a5" src="images/star_e.png" alt=""><img class="px st a6" src="images/star_f.png" alt="">
+      <!-- lightbox para sa picture sa gitna -->
+      <div class="lightbox">
+        <img alt="">
+        <button class="lb-close" aria-label="isara">x</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="hbd.js"></script>
+</body>
+</html>
